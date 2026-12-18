@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "agent-trace-explorer",
+    "name": "Agent Trace Explorer",
+    "shortDescription": "A concept for making multi-step AI workflows easier to inspect.",
+    "overview": "An illustrative interface for following an agent run from request to result: tool calls, intermediate state, latency, and human checkpoints in one readable timeline.",
+    "category": "Agentic systems",
+    "status": "Concept demo",
+    "stack": ["TypeScript", "Event streams", "Observability"],
+    "artwork": "trace",
+    "sample": true,
+    "problem": "When an AI workflow behaves unexpectedly, a final answer rarely explains what happened. The useful evidence is distributed across prompts, tool requests, state changes, and retries.",
+    "approach": [
+      "Represent each step as a typed event rather than a hidden transcript.",
+      "Keep model output, tool input, tool result, and control-flow decisions visually distinct.",
+      "Make pauses, approvals, and retries first-class events in the run history."
+    ],
+    "architecture": [
+      { "label": "Run events", "detail": "A normalized event stream for model and tool activity." },
+      { "label": "Trace view", "detail": "A timeline that makes sequence and state changes legible." },
+      { "label": "Review boundary", "detail": "A visible human checkpoint before consequential actions." }
+    ]
+  },
+  {
+    "slug": "context-atlas",
+    "name": "Context Atlas",
+    "shortDescription": "A sample exploration of the connections between models, tools, and context.",
+    "overview": "A concept map for exploring how an application can expose tools and contextual resources through explicit, inspectable interfaces.",
+    "category": "AI infrastructure",
+    "status": "Exploration",
+    "stack": ["MCP", "JSON-RPC", "System maps"],
+    "artwork": "atlas",
+    "sample": true,
+    "problem": "As integrations multiply, capability boundaries become difficult to reason about. Teams need a clear view of what is available, who exposes it, and what a model can request.",
+    "approach": [
+      "Describe providers, capabilities, and resources as separate nodes.",
+      "Make permissions and transport boundaries visible on the map.",
+      "Treat the diagram as an explanatory model, not a live connection directory."
+    ],
+    "architecture": [
+      { "label": "Provider", "detail": "An adapter that exposes a defined set of capabilities." },
+      { "label": "Capability", "detail": "A tool or resource described with a predictable contract." },
+      { "label": "Client boundary", "detail": "The application decides what to connect and when." }
+    ]
+  },
+  {
+    "slug": "systems-lab-notes",
+    "name": "Systems Lab Notes",
+    "shortDescription": "A sample format for documenting engineering experiments as they happen.",
+    "overview": "A proposed notebook format for recording a question, a small experiment, observed evidence, and the next uncertainty—without mistaking a prototype for a product.",
+    "category": "Engineering practice",
+    "status": "Concept demo",
+    "stack": ["Experiments", "Markdown", "Reproducibility"],
+    "artwork": "lab",
+    "sample": true,
+    "problem": "Experiments often lose their context. A screenshot or code branch cannot always explain the original question, assumptions, or what the result does not prove.",
+    "approach": [
+      "Start with a falsifiable question and a short list of assumptions.",
+      "Separate observations from interpretation and conclusions.",
+      "Capture limitations and the next experiment alongside the result."
+    ],
+    "architecture": [
+      { "label": "Question", "detail": "The unknown that the experiment is designed to probe." },
+      { "label": "Evidence", "detail": "Notes, measurements, or artifacts produced by the run." },
+      { "label": "Learning", "detail": "A bounded interpretation with explicit limitations." }
+    ]
+  }
+]

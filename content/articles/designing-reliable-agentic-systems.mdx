@@ -1,0 +1,41 @@
+> **Sample article · illustrative demo content.** This is a demonstration draft, not a published or independently verified article.
+
+An agentic workflow can produce a correct answer in a demo and still be unreliable in production. Reliability depends on the whole path: input quality, model behavior, control flow, tools, state, timeouts, and the interface a person uses to review the outcome.
+
+The practical design question is not “How do we make the model never fail?” It is “How does the system detect, contain, explain, and recover from failure?”
+
+## Define what success means
+
+A vague instruction such as “research this thoroughly” is difficult to test. A useful task contract defines acceptable outputs, forbidden actions, evidence requirements, and what the system should do when it cannot proceed.
+
+For example, a research assistant might need to return a short answer with source references, distinguish missing evidence from a negative result, and stop before sending or publishing anything.
+
+## Bound the workflow
+
+Give every run explicit resource limits: a maximum step count, a wall-clock deadline, a token or cost budget, and per-tool timeouts. These limits are not merely operational tuning; they are part of the behavior contract.
+
+Failures should be typed. A timeout is different from a permission denial; malformed model output is different from an unavailable dependency. Typed outcomes help the interface communicate what happened and help operators choose a safe recovery path.
+
+## Treat side effects differently
+
+Read-only retrieval and external writes have different risk profiles. A workflow can often gather information autonomously while requiring a preview, confirmation, or review for actions such as sending a message, changing a record, or deploying code.
+
+Keep this distinction in application policy. Do not rely on a prompt that says “ask first” as the only safeguard.
+
+## Make runs inspectable
+
+A trace should make the sequence legible without exposing unnecessary sensitive data. Record the decision boundary, tool identity, duration, outcome, and retry behavior. Apply redaction before persistence, set a retention policy, and make cancellation visible.
+
+A useful failure report tells an operator what the system attempted, which boundary it reached, what evidence remains available, and whether retrying could repeat a side effect.
+
+## Build a failure-oriented test set
+
+Test ordinary success, but also test the awkward cases: a tool returns an empty result, a service returns malformed data, a model proposes a tool that does not exist, a deadline expires during a retry, or permission changes halfway through a task.
+
+For each case, decide whether the workflow should stop, retry, request clarification, or hand off to a person. That answer belongs in a testable policy, not only in documentation.
+
+## Reliability is a product decision
+
+More autonomy can reduce friction, but it also changes who notices errors and when. A well-designed system keeps the amount of automation proportional to the impact of the action, and gives people a clear way to inspect, pause, or override it.
+
+That is less glamorous than a long autonomous run. It is also a better foundation for trust.

@@ -1,0 +1,67 @@
+> **Sample article · illustrative demo content.** This is a demonstration draft, not a published or independently verified article.
+
+An AI agent is easier to reason about when we stop treating it as a prompt with a personality and start looking at it as a software system. The model is one component in a loop that observes context, chooses an action, receives a result, and decides what to do next.
+
+That loop can be powerful. It can also be difficult to test, expensive to run, and surprisingly hard to stop. A useful architecture makes the boundaries visible before it adds more autonomy.
+
+## Start with the loop
+
+A minimal agent cycle has four steps: assemble the relevant context, ask a model for a decision, validate that decision, and either return a response or call a bounded capability. The tool result becomes new input for another step.
+
+The important word is *bounded*. A tool should have a narrow contract, a clear permission boundary, and an observable result. The model can propose an action; the application decides whether that action is allowed.
+
+```ts
+ type AgentStep =
+   | { kind: "answer"; content: string }
+   | { kind: "tool-call"; name: string; input: unknown };
+
+ async function runStep(step: AgentStep) {
+   if (step.kind === "answer") return step.content;
+
+   const tool = toolRegistry.get(step.name);
+   if (!tool || !tool.isAllowed(step.input)) {
+     throw new Error("Tool call is not permitted");
+   }
+
+   return tool.execute(step.input);
+ }
+```
+
+This sketch is intentionally incomplete. Authentication, schema validation, timeouts, retries, and audit events belong around the boundary in a real system.
+
+## Separate the responsibilities
+
+It helps to think in layers rather than one large “agent” function:
+
+- **Model adapter:** turns structured application input into a model request and normalizes the response.
+- **Policy and validation:** checks whether a proposed action is well-formed and permitted in this context.
+- **Tool registry:** maps a known capability name to a narrowly scoped implementation.
+- **Orchestrator:** owns turn limits, deadlines, cancellation, and control flow.
+- **State store:** records the minimum state required to continue or inspect a run.
+- **Presentation:** tells a person what happened, what is still in progress, and where approval is needed.
+
+These boundaries make it easier to swap a model without rewriting business rules, and easier to test a tool without invoking a model.
+
+## Make state explicit
+
+A conversation transcript is not automatically a good state model. A workflow may need a task status, a set of verified facts, pending approvals, and references to external resources. Store those concepts explicitly when they matter.
+
+Avoid quietly treating model-generated text as trusted state. If an agent extracts an identifier or proposes a status change, validate that value against the source of truth before using it downstream.
+
+## Design the stop conditions first
+
+A safe loop has a maximum number of steps, an overall time budget, per-tool timeouts, and a cancellation path. It should define what happens when the model returns malformed output, a tool fails, or a user withdraws permission.
+
+Autonomy is not a binary switch. For a low-impact lookup, an agent may be allowed to proceed. For an external write, it may need a preview and human approval. The application—not a prompt alone—should enforce the distinction.
+
+## What to observe
+
+A useful trace records the model request identifier, policy decision, tool name, redacted input and output, elapsed time, retry count, and final outcome. Logging raw prompts or personal data by default can create a different class of risk, so observability needs a deliberate redaction policy.
+
+The goal is not to expose every internal token. It is to answer practical questions: Which capability ran? Why was it chosen? Did it time out? What did the system know at that moment? Could a person safely resume or cancel the workflow?
+
+## A practical starting point
+
+Begin with one narrow task and one read-only tool. Add typed inputs and outputs, record a trace, and put a hard limit around the loop. Test the policy and tool boundary independently from the model. Only then consider additional capabilities or write access.
+
+The interesting engineering work is often not making an agent do more. It is making the system understandable enough to know when it should do less.

@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "architecture-of-ai-agents",
+    "title": "Understanding the Architecture of AI Agents",
+    "excerpt": "A practical map of the moving parts behind an agent: model, tools, memory, orchestration, and the boundaries that keep it reliable.",
+    "category": "AI Engineering",
+    "tags": ["Agents", "LLMs", "Architecture"],
+    "readingTime": 7,
+    "status": "sample",
+    "artwork": "agents",
+    "featured": true
+  },
+  {
+    "slug": "mcp-connecting-intelligence-to-tools",
+    "title": "MCP: Connecting Intelligence to the Real World",
+    "excerpt": "A careful introduction to the Model Context Protocol and the design questions that appear when models meet external capabilities.",
+    "category": "AI Infrastructure",
+    "tags": ["MCP", "Protocols", "AI"],
+    "readingTime": 6,
+    "status": "sample",
+    "artwork": "mcp",
+    "featured": true
+  },
+  {
+    "slug": "designing-reliable-agentic-systems",
+    "title": "Designing Reliable Agentic Systems",
+    "excerpt": "Reliability is a system property. Explore bounded autonomy, explicit state, observable decisions, and the value of a human stop button.",
+    "category": "Systems Design",
+    "tags": ["Reliability", "Agents", "System Design"],
+    "readingTime": 8,
+    "status": "sample",
+    "artwork": "systems",
+    "featured": true
+  },
+  {
+    "slug": "beyond-prompt-engineering",
+    "title": "Beyond Prompt Engineering: The Evolution of AI Engineering",
+    "excerpt": "Prompts matter, but production AI work also depends on data, evaluation, software boundaries, operations, and feedback loops.",
+    "category": "AI Engineering",
+    "tags": ["AI Engineering", "Evaluation", "LLMs"],
+    "readingTime": 5,
+    "status": "sample",
+    "artwork": "research"
+  }
+]

@@ -1,0 +1,41 @@
+> **Sample article · illustrative demo content.** This is a demonstration draft, not a published or independently verified article.
+
+Prompting is an important interface to a language model. It is not, by itself, an engineering discipline for a dependable product. Once a model sits inside an application, the surrounding software determines what context it receives, what it is allowed to do, and how its output is checked.
+
+That broader work is what makes AI engineering feel different from a notebook experiment.
+
+## From prompt to system
+
+A production feature may involve retrieval, structured outputs, tools, user permissions, evaluation data, fallbacks, and observability. Each part can influence the result. A clever prompt cannot repair stale source data or an unsafe authorization boundary.
+
+It helps to ask which failure mode a change is meant to improve. Is the issue missing context, inconsistent formatting, a tool selection error, unclear product expectations, or an unsupported claim? Different causes need different interventions.
+
+## Evaluate before polishing
+
+Create a small evaluation set from representative tasks and edge cases. Define what “good enough” means before comparing changes. Some outputs can be checked automatically; others need a rubric and human review.
+
+```ts
+type EvaluationCase = {
+  input: string;
+  expectedBehavior: string;
+  mustNot: string[];
+};
+
+const caseFile: EvaluationCase = {
+  input: "Summarize the supplied incident notes.",
+  expectedBehavior: "Use only details present in the notes.",
+  mustNot: ["Invent a root cause", "Expose unrelated user data"],
+};
+```
+
+A score is a signal, not proof. Track the cases that fail, inspect why they fail, and keep the set versioned as the product changes.
+
+## Design the contract around the model
+
+Ask for structured outputs where they help, but validate the result with ordinary code. Keep external tools narrow. Include explicit handling for uncertainty and missing information. Make it possible to return a useful “I cannot determine this from the available sources” rather than forcing a confident-sounding answer.
+
+## Keep humans in the feedback loop
+
+Review is not a single checkbox. A person may need to approve a high-impact action, correct an extraction, or report a misleading answer. Capture that feedback in a way that can improve the evaluation set and the product's behavior.
+
+AI engineering is the discipline of designing this entire path—model included, but not model alone. The best next experiment is often the one that makes a failure easier to see.

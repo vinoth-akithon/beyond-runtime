@@ -1,0 +1,59 @@
+> **Sample article · illustrative demo content.** This is a demonstration draft, not a published or independently verified article.
+
+A model can reason about a request, but it cannot reach a private database, a local file, or a service API unless an application gives it a path. The Model Context Protocol (MCP) is one way to describe that connection: a client talks to a server that exposes contextual resources and callable tools through a defined interface.
+
+The protocol is useful to understand, but it is not a shortcut around application security. The host still owns the trust boundary.
+
+## The moving parts
+
+A typical setup has a host application, an MCP client inside that host, and one or more MCP servers. Servers can expose tools that perform actions, resources that provide contextual data, and prompts that package reusable interaction patterns. Exact capabilities depend on the server and the protocol version in use.
+
+The host chooses which servers to connect to, how to present their capabilities, and what permissions to grant. A server should not be assumed trustworthy simply because its interface is standardized.
+
+## Why a shared interface helps
+
+Without a shared contract, every integration tends to invent its own discovery, request, and response shape. A protocol can reduce the amount of adapter glue and make capabilities easier to compose across compatible clients.
+
+That does not mean “plug in anything.” The application still needs to understand what a capability does, where its data comes from, and whether its side effects are acceptable.
+
+## Keep the boundary visible
+
+Treat each tool as an external API. Validate inputs, scope credentials, set timeouts, and handle failures. For actions that affect people or systems, require the right approval in the host application. Avoid sending more conversation context than the capability needs.
+
+A simple integration inventory might answer:
+
+| Question | Why it matters |
+| --- | --- |
+| Who operates this server? | Establishes an ownership and update path. |
+| What data can it read? | Defines privacy and access exposure. |
+| What can it change? | Identifies side effects and approval needs. |
+| How is it authenticated? | Prevents credentials from becoming ambient context. |
+| How is a call audited? | Makes investigation and review possible. |
+
+## A capability is not a permission
+
+A tool description can help a model choose an action; it does not authorize that action. Authorization belongs in deterministic application logic that has access to the user's identity, policy, and current task context.
+
+```ts
+const decision = await policy.evaluate({
+  user: session.user,
+  capability: requestedTool.name,
+  input: requestedTool.arguments,
+});
+
+if (!decision.allowed) {
+  return { kind: "denied", reason: decision.reason };
+}
+
+return executeWithScopedCredentials(requestedTool);
+```
+
+This is a conceptual sketch, not an MCP SDK example. Real applications should follow the transport and authorization guidance for the specific implementation they adopt.
+
+## Start with a small integration
+
+Choose one low-risk, read-only capability. Document the data boundary, test malformed and unexpected results, and make the host's connection state visible. Then add a human review step before any consequential write.
+
+Interoperability is valuable when it makes systems easier to connect *and* easier to understand. The protocol is part of that story; thoughtful product and security design complete it.
+
+> Protocol details evolve. Verify current specifications and implementation guidance before building against a specific version.
